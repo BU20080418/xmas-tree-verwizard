@@ -1,0 +1,12 @@
+# Cloudflare Pages & Netlify static asset headers
+# Ensures instant repeat loads for local MediaPipe / face-api models & proper WASM streaming MIME
+
+/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/vendor/mediapipe/wasm/*.wasm
+  Content-Type: application/wasm
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
